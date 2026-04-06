@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OZ — Pour être prêt.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy: #4A1020;
+      --orange: #E85520;
+      --cream: #F5F0EA;
+      --white: #FFFFFF;
+      --light-grey: #F0EBE3;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--burgundy);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6vw;
+      height: 64px;
+      background: rgba(74, 16, 32, 0.96);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: var(--white);
+      -webkit-text-stroke: 1.5px var(--orange);
+      text-decoration: none;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .nav-logo span { color: var(--orange); -webkit-text-stroke: 0; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(245, 240, 234, 0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-instagram {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(245, 240, 234, 0.75) !important;
+      transition: color 0.2s;
+    }
+
+    .nav-instagram:hover { color: var(--orange) !important; }
+
+    .nav-instagram svg { width: 18px; height: 18px; fill: currentColor; }
+
+    @media (max-width: 768px) {
+      .nav-links { gap: 20px; }
+      .nav-links li:not(:last-child):not(:nth-last-child(2)) { display: none; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background-color: var(--burgundy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 120px 8vw 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,85,32,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 32px;
+    }
+
+    .hero-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(120px, 20vw, 200px);
+      line-height: 0.85;
+      color: var(--white);
+      -webkit-text-stroke: 3px var(--orange);
+      margin-bottom: 40px;
+      letter-spacing: -2px;
+    }
+
+    .hero-logo span { color: var(--orange); -webkit-text-stroke: 0; }
+
+    .hero-tagline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 5vw, 52px);
+      color: var(--cream);
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      line-height: 1.1;
+    }
+
+    .hero-tagline em { color: var(--orange); font-style: normal; }
+
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 18px);
+      color: rgba(245, 240, 234, 0.7);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 52px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background-color: var(--orange);
+      color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 2px;
+      padding: 18px 48px;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .hero-cta:hover { background-color: #c94518; transform: translateY(-2px); }
+
+    /* ── MANIFESTO ── */
+    .manifesto {
+      background-color: var(--cream);
+      padding: 100px 8vw;
+    }
+
+    .section-label {
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 40px;
+    }
+
+    .manifesto-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 7vw, 80px);
+      line-height: 1;
+      color: var(--burgundy);
+      max-width: 800px;
+      margin-bottom: 48px;
+    }
+
+    .manifesto-body {
+      max-width: 640px;
+      font-size: clamp(15px, 1.8vw, 17px);
+      line-height: 1.85;
+      color: var(--burgundy);
+      opacity: 0.85;
+    }
+
+    .manifesto-body p + p { margin-top: 20px; }
+    .manifesto-body strong { font-weight: 700; color: var(--burgundy); opacity: 1; }
+
+    /* ── PILLARS ── */
+    .pillars {
+      background-color: var(--burgundy);
+      padding: 100px 8vw;
+    }
+
+    .pillars .section-label { color: rgba(232,85,32,0.9); }
+
+    .pillars-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5vw, 60px);
+      color: var(--white);
+      margin-bottom: 64px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px;
+    }
+
+    .pillar {
+      background-color: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 48px 36px;
+      transition: background 0.2s;
+    }
+
+    .pillar:hover { background-color: rgba(232,85,32,0.08); }
+
+    .pillar-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px;
+      color: var(--orange);
+      opacity: 0.5;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .pillar-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: var(--white);
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .pillar-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(245,240,234,0.6);
+    }
+
+    /* ── QUOTE ── */
+    .quote-section {
+      background-color: var(--light-grey);
+      padding: 80px 8vw;
+      text-align: center;
+    }
+
+    .quote-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(32px, 5vw, 64px);
+      line-height: 1.1;
+      color: var(--burgundy);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .quote-text em { color: var(--orange); font-style: normal; }
+
+    /* ── EVENTS ── */
+    .events {
+      background-color: var(--white);
+      padding: 100px 8vw;
+    }
+
+    .events-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .events-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5vw, 60px);
+      color: var(--burgundy);
+      line-height: 1;
+    }
+
+    /* Featured event card */
+    .event-featured {
+      background-color: var(--burgundy);
+      border-radius: 4px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .event-featured { grid-template-columns: 1fr; }
+    }
+
+    .event-date-block {
+      background-color: var(--orange);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .event-day {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 72px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .event-month {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 3px;
+    }
+
+    .event-year {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 4px;
+      letter-spacing: 2px;
+    }
+
+    .event-content {
+      padding: 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .event-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(232,85,32,0.15);
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 2px;
+      width: fit-content;
+    }
+
+    .event-tag::before {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background-color: var(--orange);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .event-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 4vw, 48px);
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .event-meta {
+      font-size: 14px;
+      color: rgba(245,240,234,0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .event-meta span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .event-cta {
+      display: inline-block;
+      background-color: var(--orange);
+      color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+      padding: 14px 36px;
+      border-radius: 2px;
+      text-decoration: none;
+      width: fit-content;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 8px;
+    }
+
+    .event-cta:hover { background-color: #c94518; transform: translateY(-2px); }
+
+    /* ── PARTNERS ── */
+    .partners {
+      background-color: var(--cream);
+      padding: 100px 8vw;
+    }
+
+    .partners-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5vw, 60px);
+      color: var(--burgundy);
+      margin-bottom: 16px;
+    }
+
+    .partners-intro {
+      font-size: 16px;
+      color: rgba(74,16,32,0.65);
+      margin-bottom: 56px;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .partner-card {
+      background-color: var(--white);
+      border: 1px solid rgba(74,16,32,0.1);
+      border-radius: 4px;
+      padding: 40px 32px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .partner-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-4px);
+    }
+
+    .partner-icon {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .partner-type {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      color: var(--burgundy);
+      margin-bottom: 12px;
+    }
+
+    .partner-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(74,16,32,0.65);
+      margin-bottom: 24px;
+    }
+
+    .partner-link {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--orange);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+
+    .partner-link:hover { gap: 10px; }
+
+    /* ── RESOURCES ── */
+    .resources {
+      background-color: var(--burgundy);
+      padding: 80px 8vw;
+      text-align: center;
+    }
+
+    .resources .section-label { color: rgba(232,85,32,0.9); text-align: left; }
+
+    .resources-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .resources-left { text-align: left; }
+
+    .resources-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5vw, 56px);
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .resources-desc {
+      font-size: 15px;
+      color: rgba(245,240,234,0.65);
+      max-width: 400px;
+      line-height: 1.7;
+    }
+
+    .resources-cta {
+      display: inline-block;
+      border: 2px solid var(--orange);
+      color: var(--orange);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+      padding: 14px 36px;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .resources-cta:hover {
+      background-color: var(--orange);
+      color: var(--white);
+    }
+
+    /* ── FORM ── */
+    .form-section {
+      background-color: var(--light-grey);
+      padding: 100px 8vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .form-section { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    .form-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 5vw, 68px);
+      line-height: 1.05;
+      color: var(--burgundy);
+      margin-bottom: 24px;
+    }
+
+    .form-headline em { color: var(--orange); font-style: normal; }
+
+    .form-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(74,16,32,0.7);
+      max-width: 400px;
+    }
+
+    .form-right form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      opacity: 0.6;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 16px 20px;
+      border: 2px solid rgba(74,16,32,0.15);
+      border-radius: 2px;
+      font-size: 16px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--burgundy);
+      background: var(--white);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus { border-color: var(--orange); }
+    .form-group input::placeholder { color: rgba(74,16,32,0.35); }
+
+    .form-submit {
+      margin-top: 8px;
+      background-color: var(--burgundy);
+      color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 2px;
+      padding: 18px 40px;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      width: 100%;
+    }
+
+    .form-submit:hover { background-color: var(--orange); transform: translateY(-2px); }
+
+    .form-privacy {
+      font-size: 12px;
+      color: rgba(74,16,32,0.45);
+      line-height: 1.5;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 48px 32px;
+      background: var(--white);
+      border-radius: 2px;
+    }
+
+    .form-success .success-icon { font-size: 48px; margin-bottom: 16px; }
+
+    .form-success h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: var(--burgundy);
+      margin-bottom: 12px;
+    }
+
+    .form-success p { font-size: 15px; color: rgba(74,16,32,0.7); }
+
+    /* ── FOOTER ── */
+    footer {
+      background-color: var(--burgundy);
+      padding: 60px 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .footer-boilerplate {
+      max-width: 540px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: rgba(245,240,234,0.5);
+    }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 56px;
+      color: var(--white);
+      -webkit-text-stroke: 2px var(--orange);
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .footer-logo span { color: var(--orange); -webkit-text-stroke: 0; }
+
+    .footer-instagram {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(245,240,234,0.55);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .footer-instagram:hover { color: var(--orange); }
+    .footer-instagram svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero { padding: 100px 6vw 60px; }
+      .manifesto, .pillars, .events, .partners { padding: 70px 6vw; }
+      .form-section { padding: 70px 6vw; }
+      footer { padding: 48px 6vw; }
+      .footer-right { align-items: flex-start; }
+      .event-content { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a href="#" class="nav-logo">OZ<span>!</span></a>
+    <ul class="nav-links">
+      <li><a href="#parcours">Le Parcours OZ</a></li>
+      <li><a href="#evenements">Événements</a></li>
+      <li><a href="#partenaires">Partenaires</a></li>
+      <li><a href="#ressources">Ressources</a></li>
+      <li>
+        <a href="https://www.instagram.com/oz.officiel?igsh=enByamZ3anlzdWo4" target="_blank" rel="noopener" class="nav-instagram">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          @oz.officiel
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <p class="hero-eyebrow">Impulsé par Moadon — Ouvert à tous</p>
+    <div class="hero-logo">OZ<span>!</span></div>
+    <h1 class="hero-tagline">Pour être <em>prêt.</em></h1>
+    <p class="hero-sub">
+      Depuis le 7 octobre, la haine ne circule plus seulement en ligne.
+      OZ est né pour celles et ceux qui ne veulent ni partir, ni subir.
+    </p>
+    <a href="#rejoindre" class="hero-cta">Je rejoins OZ</a>
+  </section>
+
+  <!-- ── MANIFESTO ── -->
+  <section class="manifesto">
+    <p class="section-label fade-in">Notre manifesto</p>
+    <h2 class="manifesto-headline fade-in">Ni partir.<br>Ni subir.</h2>
+    <div class="manifesto-body fade-in">
+      <p>
+        Depuis le 7 octobre, la haine ne circule plus seulement en ligne : elle s'exprime
+        dans la rue, s'immisce dans nos conversations, surgit parfois au travail.
+        En France, les actes antisémites se comptent désormais par milliers.
+      </p>
+      <p>
+        Le problème ne tient pas seulement à cette explosion.
+        Il tient à notre <strong>impréparation</strong>. Nous y réagissons sans outils,
+        sans cadre, souvent seuls.
+      </p>
+      <p>
+        Être Juif ou Juive en France, ce n'est pas seulement faire face à cette menace.
+        C'est porter une histoire, des valeurs, une dignité.
+      </p>
+      <p>
+        <strong>OZ, qui signifie "force" en hébreu,</strong> est la réponse de celles
+        et ceux qui ne veulent ni partir, ni subir. Un parcours concret pour être prêt.
+        Une communauté qui veille.
+      </p>
+      <p>À OZ, on arrive seul et on repart relié. Parce qu'être prêt, c'est aussi préparer les autres.</p>
+    </div>
+  </section>
+
+  <!-- ── PILLARS ── -->
+  <section class="pillars" id="parcours">
+    <p class="section-label fade-in">Le parcours OZ</p>
+    <h2 class="pillars-title fade-in">Quatre piliers. Une force.</h2>
+    <div class="pillars-grid">
+      <div class="pillar fade-in">
+        <div class="pillar-number">01</div>
+        <div class="pillar-title">Défendre</div>
+        <p class="pillar-text">Être prêt à se défendre physiquement, lorsque c'est nécessaire. Acquérir les réflexes et la posture pour protéger — soi et les autres.</p>
+      </div>
+      <div class="pillar fade-in">
+        <div class="pillar-number">02</div>
+        <div class="pillar-title">Connaître</div>
+        <p class="pillar-text">Comprendre, nommer, répondre. Maîtriser les mots, l'histoire, les arguments. Transmettre avec force et dignité.</p>
+      </div>
+      <div class="pillar fade-in">
+        <div class="pillar-number">03</div>
+        <div class="pillar-title">Secourir</div>
+        <p class="pillar-text">Être prêt à prendre soin en situation d'urgence. Réagir, aider, protéger la communauté quand elle en a besoin.</p>
+      </div>
+      <div class="pillar fade-in">
+        <div class="pillar-number">04</div>
+        <div class="pillar-title">Transmettre</div>
+        <p class="pillar-text">Partager ce qu'on a appris. Faire grandir la communauté OZ. Être le maillon qui renforce le suivant.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── QUOTE ── -->
+  <section class="quote-section">
+    <p class="quote-text fade-in">
+      OZ. <em>Le parcours pour ceux qui ne veulent<br>ni partir, ni subir.</em>
+    </p>
+  </section>
+
+  <!-- ── EVENTS ── -->
+  <section class="events" id="evenements">
+    <div class="events-header">
+      <div>
+        <p class="section-label">Événements</p>
+        <h2 class="events-title fade-in">À venir</h2>
+      </div>
+    </div>
+
+    <!-- ★ EVENT FEATURED — mettre à jour ici pour chaque nouvel événement ★ -->
+    <div class="event-featured fade-in">
+      <div class="event-date-block">
+        <div class="event-day">27</div>
+        <div class="event-month">AVRIL</div>
+        <div class="event-year">2025</div>
+      </div>
+      <div class="event-content">
+        <div class="event-tag">Bientôt</div>
+        <div class="event-name">Soirée de Lancement OZ</div>
+        <div class="event-meta">
+          <span>🕖 18h30</span>
+          <span>📍 Paris — lieu communiqué aux inscrits</span>
+          <span>🎟️ Places limitées — inscription obligatoire</span>
+        </div>
+        <a href="https://www.helloasso.com/associations/la-maison-moadon/collectes/paniers-de-pessah?_gl=1%2a7y14wz%2a_gcl_au%2aMjEwNzg0NzU5MS4xNzc1NDY3MDA3"
+           class="event-cta" target="_blank" rel="noopener">
+          Je m'inscris →
+        </a>
+      </div>
+    </div>
+    <!-- ★ FIN ÉVÉNEMENT ★ -->
+
+  </section>
+
+  <!-- ── PARTNERS ── -->
+  <section class="partners" id="partenaires">
+    <p class="section-label fade-in">Partenaires</p>
+    <h2 class="partners-title fade-in">Ensemble, on est plus forts.</h2>
+    <p class="partners-intro fade-in">OZ existe grâce à celles et ceux qui croient en ce projet — donateurs, intervenants, et communautés qui veulent lancer OZ près de chez eux.</p>
+
+    <div class="partners-grid">
+      <div class="partner-card fade-in">
+        <div class="partner-icon">🤝</div>
+        <div class="partner-type">Donateurs</div>
+        <p class="partner-desc">Vous soutenez financièrement le programme OZ et permettez à davantage de personnes d'y accéder gratuitement.</p>
+        <a href="#rejoindre" class="partner-link">Soutenir OZ →</a>
+      </div>
+      <div class="partner-card fade-in">
+        <div class="partner-icon">🎯</div>
+        <div class="partner-type">Intervenants</div>
+        <p class="partner-desc">Experts en sécurité, histoire, premiers secours, droit — vous transmettez vos compétences au sein du parcours OZ.</p>
+        <a href="#rejoindre" class="partner-link">Devenir intervenant →</a>
+      </div>
+      <div class="partner-card fade-in">
+        <div class="partner-icon">🌍</div>
+        <div class="partner-type">Lancer OZ chez vous</div>
+        <p class="partner-desc">Vous voulez créer OZ Lyon, OZ Toulouse, OZ Marseille ? Rejoignez le réseau et lancez le programme dans votre ville.</p>
+        <a href="#rejoindre" class="partner-link">Lancer un OZ →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESOURCES ── -->
+  <section class="resources" id="ressources">
+    <div class="resources-content">
+      <div class="resources-left">
+        <p class="section-label">Ressources</p>
+        <h2 class="resources-title">Des outils<br>pour être prêt.</h2>
+        <p class="resources-desc">Guides pratiques, contacts utiles, ressources juridiques et communautaires — tout ce qu'il faut savoir, au même endroit.</p>
+      </div>
+      <a href="#rejoindre" class="resources-cta">Accéder aux ressources →</a>
+    </div>
+  </section>
+
+  <!-- ── FORM ── -->
+  <section class="form-section" id="rejoindre">
+    <div class="form-left">
+      <p class="section-label">Rejoindre OZ</p>
+      <h2 class="form-headline">
+        Être prêts,<br>pour soi et<br>pour les <em>autres.</em>
+      </h2>
+      <p class="form-desc">
+        Laisse-nous tes coordonnées pour être informé(e) en avant-première
+        du lancement d'OZ et de nos prochains événements.
+      </p>
+    </div>
+
+    <div class="form-right">
+      <form id="oz-form">
+        <div class="form-group">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" name="prenom" placeholder="Ton prénom" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="ton@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="tel">Téléphone</label>
+          <input type="tel" id="tel" name="tel" placeholder="+33 6 00 00 00 00" required />
+        </div>
+        <button type="submit" class="form-submit">Je rejoins OZ →</button>
+        <p class="form-privacy">Tes coordonnées restent confidentielles et ne seront jamais partagées.</p>
+      </form>
+      <div class="form-success" id="form-success">
+        <div class="success-icon">✊</div>
+        <h3>Tu es dans la liste.</h3>
+        <p>On te contacte très bientôt. OZ, pour être forts. Ensemble.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p class="footer-boilerplate">
+      Impulsée par Moadon et pensée dès le départ comme une initiative ouverte,
+      OZ s'adresse à toutes celles et ceux qui refusent de subir la montée de la haine.<br><br>
+      <strong style="color: rgba(245,240,234,0.7)">OZ, pour être forts. Ensemble.</strong>
+    </p>
+    <div class="footer-right">
+      <div class="footer-logo">OZ<span>!</span></div>
+      <a href="https://www.instagram.com/oz.officiel?igsh=enByamZ3anlzdWo4" target="_blank" rel="noopener" class="footer-instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @oz.officiel
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Form handling — connecter à Tally en remplaçant l'action du form
+    document.getElementById('oz-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = {
+        prenom: document.getElementById('prenom').value,
+        email: document.getElementById('email').value,
+        tel: document.getElementById('tel').value,
+      };
+      console.log('Nouveau contact OZ :', data);
+      // TODO: connecter Tally ici
+      document.getElementById('oz-form').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
